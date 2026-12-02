@@ -99,10 +99,7 @@
       .sp { display: inline-block; width: 2ch; }
       .item.cols { grid-template-columns: 2ch 30ch 1fr; }
       .item.cols > * { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-      .detail .label, .field .label { color: var(--muted); }
-
-      .field { display: grid; grid-template-columns: 10ch 1fr; padding-left: 2ch; }
-      .field > :last-child { min-width: 0; overflow-wrap: anywhere; }
+      .detail .label { color: var(--muted); }
 
       .para { padding-left: 2ch; }
 
@@ -117,9 +114,50 @@
       .legend > span { white-space: nowrap; }
       .cat { display: grid; grid-template-columns: 2ch 10ch minmax(0, 1fr); padding-left: 2ch; }
 
+      .card {
+        position: relative;
+        width: fit-content;
+        margin-top: .75em;
+        padding: 1.25em 5ch 1.25em 3ch;
+        border: 1px solid transparent;
+        border-radius: 6px;
+        background:
+          linear-gradient(var(--bg), var(--bg)) padding-box,
+          linear-gradient(to bottom right, var(--brand), var(--accent)) border-box;
+      }
+      .card-tag {
+        position: absolute;
+        top: calc(var(--lh) * -.5em - .5px);
+        left: 1ch;
+        padding: 0 1ch;
+        font-weight: 700;
+        color: var(--on-brand);
+        background: linear-gradient(90deg, var(--brand), var(--accent));
+      }
+      .name { font-size: 1.75em; line-height: 1.25; font-weight: 700; letter-spacing: .02em; }
+      .role { margin-top: .4em; }
+      .cta {
+        display: inline-flex;
+        gap: 1ch;
+        margin-top: 1.25em;
+        padding: .35em 1.5ch;
+        background: var(--brand);
+        color: var(--on-brand);
+        font-weight: 700;
+        text-decoration: none;
+      }
+      .cta:hover, .cta:focus-visible {
+        background: linear-gradient(90deg, var(--brand), var(--accent));
+        color: var(--on-brand);
+        outline: 1px solid var(--accent);
+        outline-offset: 2px;
+      }
+      .cta-key { opacity: .7; }
+
       @media (max-width: 720px) {
         body { font-size: 13px; padding: 1em 1ch 2em; }
-        .field { grid-template-columns: 9ch 1fr; padding-left: 0; }
+        .card { width: auto; padding: 1.25em 2ch 1em; }
+        .name { font-size: 1.5em; }
         .item, .para { padding-left: 0; }
         .item.cols { grid-template-columns: 2ch 1fr; }
         .detail { padding-left: 2ch; }
@@ -134,15 +172,13 @@
     <main>
       <div class="measure">
       <section id="about">
-        <h1 class="section">Leonid Danilov</h1>
-        <dl>
-          <div class="field"><dt class="label">role</dt><dd>Ad Tech Senior Software Engineer</dd></div>
-          <div class="field"><dt class="label">location</dt><dd>Amsterdam, NL <span class="muted">(HSM Visa)</span></dd></div>
-          <div class="field">
-            <dt class="label">linkedin</dt>
-            <dd><a target="_blank" href="https://www.linkedin.com/in/leodnlv">linkedin.com/in/leodnlv</a></dd>
-          </div>
-        </dl>
+        <header class="card">
+          <span class="card-tag" aria-hidden="true">leodnlv</span>
+          <h1 class="name">Leonid Danilov</h1>
+          <p class="role">Ad Tech Senior Software Engineer</p>
+          <p class="muted">Amsterdam, NL (HSM Visa)</p>
+          <a class="cta" target="_blank" rel="noopener" href="https://www.linkedin.com/in/leodnlv"><span class="cta-key" aria-hidden="true">⏎</span>linkedin.com/in/leodnlv<span aria-hidden="true">↗</span></a>
+        </header>
 
         <h2 class="section">Stack</h2>
         <div class="cat"><span class="tool">⚙</span><span class="tool bold">languages</span><span>TypeScript<span class="sep"></span>JavaScript<span class="sep"></span>SQL<span class="sep"></span>HTML<span class="sep"></span>CSS<span class="sep"></span>Pug/Jade</span></div>
@@ -200,8 +236,8 @@
           <h3 class="item"><span class="glyph live">●</span><span><span class="bold">Storyteq.com</span><span class="sp"></span>Senior Full-Stack Engineer</span></h3>
           <p class="detail"><span class="label">period</span>2024 – present <span class="muted">· 2y</span></p>
           <ul class="detail">
-            <li class="item"><span class="glyph info">•</span><span>Enabled the biggest selling point of the business by unifying multiple totally separate applications into a single cohesive user experience by re-inventing the tenancy model and connecting users through a unified Identity Provider</span></li>
-            <li class="item"><span class="glyph info">•</span><span>Unblocked massive business value by architecting and implementing client upgrade path, allowing client-facing teams to upsell solutions, while ensuring 10&nbsp;000+ users can benefit from latest technologies</span></li>
+            <li class="item"><span class="glyph info">•</span><span>Enabled the biggest selling point of the business by unifying multiple totally separate applications into a single cohesive user experience by reinventing the tenancy model and connecting users through a unified Identity Provider</span></li>
+            <li class="item"><span class="glyph info">•</span><span>Unblocked massive business value by architecting and implementing client upgrade path, allowing client-facing teams to upsell solutions, while ensuring 10,000+ users can benefit from latest technologies</span></li>
             <li class="item"><span class="glyph info">•</span><span>Implemented tenancy model for globalized multi-cluster architecture to ensure GDPR/CCPA compliance, enabling the company to scale into twice as many global markets</span></li>
             <li class="item"><span class="glyph info">•</span><span>Introduced the RFC process to drive cross-team architectural alignment</span></li>
             <li class="item"><span class="glyph info">•</span><span>Led department technology stack reviews to find the most suitable tech</span></li>
@@ -234,9 +270,9 @@
           <p class="detail"><span class="label">period</span>2017 – 2021 <span class="muted">· 4y</span></p>
           <ul class="detail">
             <li class="item"><span class="glyph info">•</span><span>Automated seat preview generator for a 30k seat stadium of a major football, increasing conversion</span></li>
-            <li class="item"><span class="glyph info">•</span><span>Implemented frontend generator that optimised scalability of ERP systems by 4-10 times</span></li>
+            <li class="item"><span class="glyph info">•</span><span>Implemented frontend generator that optimized scalability of ERP systems by 4-10 times</span></li>
             <li class="item"><span class="glyph info">•</span><span>Unified technologies and implementations across different project front-ends, aligning both underlying code and the representation in the browser, making it easier to switch engineers between projects</span></li>
-            <li class="item"><span class="glyph info">•</span><span>Developed a customisable real-time UI for a cryptocurrency exchange aggregator tool</span></li>
+            <li class="item"><span class="glyph info">•</span><span>Developed a customizable real-time UI for a cryptocurrency exchange aggregator tool</span></li>
             <li class="item"><span class="glyph info">•</span><span>Created an algorithm for highly complex and sophisticated rates of a major car-sharing company</span></li>
             <li class="item"><span class="glyph info">•</span><span>Abstracted core functionality of car-sharing into a general fleet management system, making it suitable for a bigger range of business customers</span></li>
             <li class="item"><span class="glyph info">•</span><span>Participated in the development of a custom RDBMS software for desktops</span></li>
@@ -249,7 +285,7 @@
           <p class="detail"><span class="label">period</span>2015 – 2016 <span class="muted">· 1y 6m</span></p>
           <ul class="detail">
             <li class="item"><span class="glyph info">•</span><span>Implemented Frontend of 20+ websites that increased conversions by an average of 200-400%</span></li>
-            <li class="item"><span class="glyph info">•</span><span>Integrated analytics to help understand customer behaviours and make better decisions</span></li>
+            <li class="item"><span class="glyph info">•</span><span>Integrated analytics to help understand customer behaviors and make better decisions</span></li>
             <li class="item"><span class="glyph info">•</span><span>Implemented nice looking and smooth UI for non-trivial topics, such as industrial equipment</span></li>
           </ul>
         </article>
@@ -260,7 +296,7 @@
           <p class="detail"><span class="label">period</span>2014 – 2015 <span class="muted">· 1y 3m</span></p>
           <ul class="detail">
             <li class="item"><span class="glyph info">•</span><span>Maintained more than 15 websites for various local business</span></li>
-            <li class="item"><span class="glyph info">•</span><span>Optimised multiple front-ends for SEO and social media by incorporating Microdata schemas</span></li>
+            <li class="item"><span class="glyph info">•</span><span>Optimized multiple front-ends for SEO and social media by incorporating Microdata schemas</span></li>
           </ul>
         </article>
       </section>
